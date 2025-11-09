@@ -1,0 +1,52 @@
+{%extends "base.html" %}
+
+
+{% block head %}
+
+    <title> Task 2.0 </title>
+
+{% endblock %}
+
+
+
+
+{% block body %}
+
+<div class="content">
+    <h1>Task 2.0</h1>
+    {% if tasks | length == 0 %}
+
+    <p>No tasks available. Make sure you crateone</p>
+
+    {% else %}
+   
+
+    <table>
+        <tr>
+            <th>Task ID</th>
+            <th>Content</th>
+            <th>Date Created</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{task.content}}</td>
+            <td>{{task.date_created.strftime("%Y-%m-%d")}}</td>
+            <td>
+                <a href="/update/{{task.id}}">Update</a>
+                <a href="/delete/{{task.id}}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+    <form action="/" method="POST">
+        <input type="text" name="content" placeholder="Enter task" id="content">
+        <input type="submit" value="Add Task" id="btn_add">
+    </form>
+
+    <p>This is a simple Flask application using SQLAlchemy.</p>
+
+</div>
+{% endblock %}
+
+
